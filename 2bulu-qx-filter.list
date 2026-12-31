@@ -1,0 +1,15 @@
+# 两步路 Quantumult X 广告 SDK 过滤
+host-suffix, gameley.com, reject
+host-suffix, funlinkads.com, reject
+host-suffix, hzzfcm.com, reject
+host-suffix, shunchangzhixing.com, reject
+host-suffix, 1rtb.net, reject
+host-suffix, baihemob.com, reject
+host-suffix, mergex.cn, reject
+host-suffix, medproad.com, reject
+host-suffix, ubixioe.com, reject
+host-suffix, anythinktech.com, reject
+host-suffix, buluken.com, reject
+host, sdk-track.66mobi.com, reject
+host, image.zhidianmijin.top, reject
+host, qh-material.taobao.com, reject
