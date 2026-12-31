@@ -7,6 +7,7 @@
  *   - helper.2bulu.com/v9/home/feed
  *   - helper.2bulu.com/v9/routeChannel/topic
  *   - helper.2bulu.com/v9/routeChannel/activity
+ *   - helper.2bulu.com/promote/getAppUserModule
  *
  * The script only changes ad flags, removes feed objects whose numeric type is
  * 1, hides selected homepage sections, and empties the route-channel campaign
@@ -49,6 +50,35 @@
     // available below them.
     if (parsed && Array.isArray(parsed.data)) {
       parsed.data = [];
+    }
+  } else if (/\/promote\/getAppUserModule(?:\?|$)/.test(requestUrl)) {
+    // The cloud response contains a “两步路商城” mini-program entry. Keep
+    // the item so the app can retain its button, but remove its launch value.
+    if (parsed && Array.isArray(parsed.data)) {
+      parsed.data.forEach(function (module) {
+        if (!module || !Array.isArray(module.items)) {
+          return;
+        }
+        module.items.forEach(function (item) {
+          if (!item) {
+            return;
+          }
+          var name = String(item.name || "");
+          var value = String(item.value || "");
+          if (name === "两步路商城" || value.indexOf("gh_7e9665f3dee8") >= 0) {
+            item.value = "";
+            if (Object.prototype.hasOwnProperty.call(item, "linkValue")) {
+              item.linkValue = "";
+            }
+            if (Object.prototype.hasOwnProperty.call(item, "url")) {
+              item.url = "";
+            }
+            if (Object.prototype.hasOwnProperty.call(item, "appScheme")) {
+              item.appScheme = "";
+            }
+          }
+        });
+      });
     }
   } else if (/\/v9\/home\/indexConfig(?:\?|$)/.test(requestUrl)) {
     if (parsed && parsed.data && Array.isArray(parsed.data.sections)) {
